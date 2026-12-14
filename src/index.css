@@ -3,13 +3,13 @@
 
 @layer base {
   :root {
-    --font-editorial: "Bricolage Grotesque", sans-serif;
-    --font-hand-display: "Caveat", cursive;
-    --font-hand-body: "Kalam", cursive;
+    --font-editorial: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-hand-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-hand-body: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-display: "Chakra Petch", sans-serif;
-    --font-sans: "Plus Jakarta Sans", sans-serif;
-    --font-fast-display: "Manrope", sans-serif;
-    --font-fast-body: "Figtree", sans-serif;
+    --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-fast-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-fast-body: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", monospace;
     --ts-cursor-default: auto;
     --ts-cursor-pointer: pointer;
@@ -22,8 +22,8 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #faf8f5;
-    color: #111827;
+    background-color: #ffffff;
+    color: #1d1d1f;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
@@ -33,8 +33,8 @@
 
   html.dark,
   html.dark body {
-    background-color: #0b1120;
-    color: #f3f4f6;
+    background-color: #000000;
+    color: #f5f5f7;
   }
 
   body.arcade-scroll-lock {
@@ -71,22 +71,20 @@
 
 .fast-mode-canvas {
   font-family: var(--font-fast-body);
-  background-color: #f7f9f9;
+  background-color: #ffffff;
 }
 
 .dark .fast-mode-canvas {
-  background-color: #0b1318;
+  background-color: #000000;
 }
 
 .landing-sketch-root {
   font-family: var(--font-sans);
-  background-image: radial-gradient(rgba(17, 24, 39, 0.055) 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-color: #ffffff;
 }
 
 .dark .landing-sketch-root {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.085) 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-color: #000000;
 }
 
 .font-display {

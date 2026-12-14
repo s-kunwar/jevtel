@@ -295,9 +295,9 @@ export function HeroParallaxBackdrop({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#F8FAFC] transition-colors duration-200 dark:bg-[#0A0C0B]"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#F5F5F7] transition-colors duration-200 dark:bg-black"
     >
-      {/* Layer 1 — Base Scene (max shift ±10px, light opacity 0.18 / dark vivid opacity 0.75, scale 1.06) */}
+      {/* Layer 1 — Base Scene */}
       <div
         ref={layer1Ref}
         className="absolute inset-0 will-change-transform"
@@ -307,19 +307,19 @@ export function HeroParallaxBackdrop({
           alt=""
           loading="eager"
           decoding="sync"
-          className="h-full w-full scale-[1.06] object-cover object-center opacity-[0.18] grayscale-[15%] transition-opacity duration-200 dark:opacity-[0.75] dark:grayscale-0"
+          className="h-full w-full scale-[1.06] object-cover object-center opacity-[0.14] grayscale-[25%] transition-opacity duration-200 dark:opacity-[0.68] dark:grayscale-0"
         />
       </div>
 
-      {/* Layer 2 — Soft Warm Sunlight Beam from top-right toward center (max shift ±16px) */}
+      {/* Layer 2 — Soft Ambient Light Beam */}
       <div
         ref={layer2Ref}
         className="absolute -inset-8 will-change-transform"
       >
-        <div className="h-full w-full opacity-[0.38] blur-2xl transition-opacity duration-200 dark:opacity-[0.14] bg-[radial-gradient(ellipse_75%_60%_at_84%_8%,rgba(255,241,200,0.95)_0%,rgba(244,214,152,0.52)_34%,rgba(190,175,130,0.12)_64%,transparent_86%),linear-gradient(215deg,rgba(255,238,195,0.85)_0%,rgba(235,205,145,0.34)_38%,transparent_72%)]" />
+        <div className="h-full w-full opacity-[0.32] blur-2xl transition-opacity duration-200 dark:opacity-[0.12] bg-[radial-gradient(ellipse_75%_60%_at_84%_8%,rgba(220,235,255,0.95)_0%,rgba(245,245,247,0.55)_40%,transparent_86%)]" />
       </div>
 
-      {/* Layer 3 — Drifting Dust Motes Canvas (max shift ±24px) */}
+      {/* Layer 3 — Drifting Dust Motes Canvas */}
       <div
         ref={layer3Ref}
         className="absolute -inset-7 will-change-transform"
@@ -327,11 +327,11 @@ export function HeroParallaxBackdrop({
         <canvas ref={canvasRef} className="block h-full w-full" />
       </div>
 
-      {/* Readability Guard — Theme-Aware Frosted Light Overlay / Subtle Dark Edge Vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(248,250,252,0.78)_0%,rgba(248,250,252,0.96)_100%)] transition-colors duration-200 dark:bg-[radial-gradient(ellipse_at_center,rgba(10,12,11,0.10)_0%,rgba(11,17,32,0.46)_68%,rgba(11,17,32,0.88)_100%)]" />
+      {/* Readability Guard — Crisp Apple Light Mist / Dark Contrast Scrim */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.82)_0%,rgba(245,245,247,0.97)_100%)] transition-colors duration-200 dark:bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.14)_0%,rgba(0,0,0,0.58)_68%,rgba(0,0,0,0.94)_100%)]" />
 
-      {/* Dark Mode Left-Column Text Contrast Scrim (keeps right ruins vivid behind 3D cabinet) */}
-      <div className="hidden dark:block absolute inset-y-0 left-0 w-full lg:w-[60%] bg-gradient-to-r from-[#0B1120]/72 via-[#0B1120]/34 to-transparent" />
+      {/* Dark Mode Left-Column Text Contrast Scrim */}
+      <div className="hidden dark:block absolute inset-y-0 left-0 w-full lg:w-[60%] bg-gradient-to-r from-black/78 via-black/42 to-transparent" />
     </div>
   );
 }

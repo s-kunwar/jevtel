@@ -103,7 +103,7 @@ export default function App() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<SiliconWorldEngine | null>(null);
 
-  const [appMode, setAppMode] = useState<AppMode>('fast');
+  const [appMode, setAppMode] = useState<AppMode>('pro');
   const [fastSelection, setFastSelection] = useState<FastModeSelection>(DEFAULT_FAST_SELECTION);
   const [fastStoreFilter, setFastStoreFilter] = useState<FastStoreId>('all');
   const [fastRound, setFastRound] = useState<ShowdownRoundId>('baseline');
@@ -126,8 +126,11 @@ export default function App() {
     }
   });
 
-  // Fast Mode is instant-start (introDone = true); Pro Builder arms real artwork + sprite + 3D cabinet + CRT video preload
-  const [introDone, setIntroDone] = useState<boolean>(true);
+  // Pro Builder opens with IntroPreloader while artwork, sprites, 3D cabinet, and CRT video preload
+  const [introDone, setIntroDone] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  });
   const [spritesReady, setSpritesReady] = useState<boolean>(false);
   const [cabinetArtReady, setCabinetArtReady] = useState<boolean>(false);
   const [assetProgress, setAssetProgress] = useState<number>(0);
@@ -324,7 +327,7 @@ export default function App() {
   }, [handleExitArcade]);
 
   const handleResetSession = useCallback(() => {
-    setAppMode('fast');
+    setAppMode('pro');
     setIntroDone(true);
     setFastSelection(DEFAULT_FAST_SELECTION);
     setFastStoreFilter('all');
